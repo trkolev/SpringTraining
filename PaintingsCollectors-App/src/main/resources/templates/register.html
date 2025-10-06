@@ -15,7 +15,7 @@
                 <label for="username" class="h4 mb-2 text-white">Username</label>
             </div>
             <input type="text" class="form-control" id="username" name="username" th:field="*{username}"/>
-            <small class="danger">Error message</small>
+            <small class="danger" th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Error message</small>
         </div>
 
         <div class="form-group">
@@ -23,7 +23,7 @@
                 <label for="email" class="h4 mb-2">Email</label>
             </div>
             <input type="email" class="form-control" id="email" name="email" th:field="*{email}"/>
-            <small class="danger">Error message</small>
+            <small class="danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Error message</small>
         </div>
 
         <div class="form-group">
@@ -31,7 +31,7 @@
                 <label for="password" class="h4 mb-2">Password</label>
             </div>
             <input type="password" class="form-control" id="password" name="password" th:field="*{password1}"/>
-            <small class="danger">Error message</small>
+            <small class="danger" th:if="${#fields.hasErrors('password1')}" th:errors="*{password1}">Error message</small>
         </div>
 
         <div class="form-group">
@@ -39,7 +39,7 @@
                 <label for="confirmPassword" class="h4 mb-2">Confirm Password</label>
             </div>
             <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" th:field="*{password2}"/>
-            <small class="danger">Error message</small>
+            <small class="danger" th:if="${#fields.hasErrors('password2')}" th:errors="*{password2}">Error message</small>
         </div>
 
         <div class="button-holder d-flex justify-content-center">

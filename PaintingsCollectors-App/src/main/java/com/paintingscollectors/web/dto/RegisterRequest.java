@@ -2,6 +2,7 @@ package com.paintingscollectors.web.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 
@@ -12,19 +13,19 @@ import lombok.*;
 @AllArgsConstructor
 public class RegisterRequest {
 
-    @NotBlank
-    @Size(min = 3, max = 20)
+    @NotNull
+    @Size(min = 3, max = 20, message = "Username must be between 3 and 20 characters!")
     private String username;
 
-    @NotBlank
+    @NotNull
     @Email
     private String email;
 
-    @NotBlank
-    @Size(min = 3, max = 20)
+    @NotNull
+    @Size(min = 3, max = 20, message = "Password must be between 3 and 20 characters!")
     private  String password1;
 
-    @NotBlank
-    @Size(min = 3, max = 20)
+    @NotNull
+    @Size(min = 3, max = 20, message = "Password must be between 3 and 20 characters!")
     private  String password2;
 }

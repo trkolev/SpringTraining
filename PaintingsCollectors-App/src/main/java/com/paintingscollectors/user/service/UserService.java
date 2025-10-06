@@ -5,7 +5,9 @@ import com.paintingscollectors.painting.model.Painting;
 import com.paintingscollectors.user.model.User;
 import com.paintingscollectors.user.repository.UserRepository;
 import com.paintingscollectors.web.dto.RegisterRequest;
+import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -19,16 +21,22 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
+    @Autowired
     public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
-    public User userRegister(RegisterRequest registerRequest) {
+    @Transactional
+    public void userRegister(RegisterRequest registerRequest) {
 
-        Optional<User> optionalUser = userRepository.findByUsername(registerRequest.getUsername());
+        Optional<User> optionalUser = userRepository.findByUsernameOrEmail(registerRequest.getUsername(), registerRequest.getEmail());
         if (optionalUser.isPresent()) {
             throw new RuntimeException("User with [%s] username already exists".formatted(registerRequest.getUsername()));
+        }
+
+        if (!registerRequest.getPassword1().equals(registerRequest.getPassword2())) {
+            throw new IllegalArgumentException("Passwords do not match");
         }
 
         User user = User.builder()
@@ -40,9 +48,7 @@ public class UserService {
                 .build();
 
         userRepository.save(user);
-        log.info("New user profile was registered in the system for user [%s].".formatted(registerRequest.getUsername()));
-
-        return user;
+        log.info("New user profile was registered in the system for user [{}].", registerRequest.getUsername());
 
     }
 
